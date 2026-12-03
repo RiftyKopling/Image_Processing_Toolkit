@@ -107,7 +107,7 @@ with st.container(border=True):
     uploaded = st.file_uploader(
         "Upload Gambar",
         type=["png", "jpg", "jpeg", "bmp"],
-        key="galeri_upload_gambar",
+        key="galeri_upload_gambar", max_upload_size=50
     )
 
   # Kolom 2 (Tengah): Pustaka Gambar (Pop-up Dialog)
