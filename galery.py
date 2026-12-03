@@ -59,7 +59,6 @@ def baca_gambar_dari_path(path: Path) -> np.ndarray | None:
     return None
   return cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
 
-
 @st.dialog("Pustaka Gambar", width="large")
 def dialog_pustaka_gambar() -> None:
   """Pop-up untuk memilih gambar sampel dari folder assets/pustaka."""
@@ -73,17 +72,18 @@ def dialog_pustaka_gambar() -> None:
     return
 
   st.caption("Pilih salah satu gambar sampel di bawah ini untuk diproses:")
-  cols = st.columns(3, gap="medium")
+  num_cols = 4
+  cols = st.columns(num_cols, gap="small")
 
   for idx, img_path in enumerate(daftar_gambar):
-    with cols[idx % 3]:
+    with cols[idx % num_cols]:
       with st.container(border=True):
         thumb = baca_gambar_dari_path(img_path)
         if thumb is not None:
           st.image(thumb, use_container_width=True)
         st.caption(img_path.stem.replace("_", " ").title())
         if st.button(
-            "Pilih Gambar",
+            "Pilih",
             key=f"pilih_pustaka_{img_path.name}",
             use_container_width=True,
         ):
@@ -91,7 +91,6 @@ def dialog_pustaka_gambar() -> None:
           st.session_state["galeri_pustaka_path"] = str(img_path)
           st.session_state["galeri_last_upload_id"] = None
           st.rerun()
-
 
 st.title("Pengolahan Citra - Galeri Gambar")
 
@@ -104,18 +103,32 @@ with st.container(border=True):
 
   # Kolom 1 (Kiri): Upload Gambar
   with col_upload:
+    st.markdown(
+        '<div class="ipt-col-header">Upload Gambar</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown('<div class="ipt-styled-uploader"></div>', unsafe_allow_html=True)
     uploaded = st.file_uploader(
         "Upload Gambar",
         type=["png", "jpg", "jpeg", "bmp"],
-        key="galeri_upload_gambar", max_upload_size=50
+        key="galeri_upload_gambar", 
+        max_upload_size=50,
+        label_visibility="collapsed",
     )
 
   # Kolom 2 (Tengah): Pustaka Gambar (Pop-up Dialog)
   with col_pustaka:
-    st.markdown("**Pustaka Gambar**")
+    st.markdown(
+        '<div class="ipt-col-header">Pustaka Gambar</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="ipt-styled-pustaka-btn"></div>', unsafe_allow_html=True
+    )
     if st.button(
         "Pilih dari Pustaka",
         key="btn_buka_pustaka",
+        icon=":material/photo_library:",
         use_container_width=True,
     ):
       dialog_pustaka_gambar()
@@ -127,10 +140,15 @@ with st.container(border=True):
 
   # Kolom 3 (Kanan): Pilih Fitur
   with col_fitur:
+    st.markdown(
+        '<div class="ipt-col-header">Pilih Fitur</div>', unsafe_allow_html=True
+    )
+    st.markdown('<div class="ipt-styled-select"></div>', unsafe_allow_html=True)
     fitur_nama = st.selectbox(
         "Pilih Fitur",
         list(FEATURES.keys()),
         key="galeri_pilih_fitur",
+        label_visibility="collapsed",
     )
 
   # Area khusus menampung slider/selectbox bawaan masing-masing modul fitur
@@ -141,7 +159,6 @@ img = None
 
 if uploaded is not None:
   upload_id = f"{uploaded.name}_{uploaded.size}"
-  # Jika baru upload file atau belum ada sumber pustaka yang menggantikannya
   if (
       st.session_state.get("galeri_last_upload_id") != upload_id
       or st.session_state.get("galeri_sumber") != "pustaka"
