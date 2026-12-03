@@ -393,18 +393,11 @@ def render_footer() -> None:
       )
       st.page_link("galery.py", label="Galeri")
       st.page_link("realtime.py", label="Kamera Langsung")
-      st.page_link("documentation.py", label="Dokumentasi Fitur")
+      st.page_link("documentation.py", label="Dokumentasi")
 
   with col_team:
       st.markdown(
           '<p class="ipt-footer-title">Informasi Tim Pengembang </p>',
-          unsafe_allow_html=True,
-      )
-      st.markdown(
-          '<div class="ipt-footer-links">'
-          '<a href="mailto:kontak@example.com">Email Tim</a>'
-          '<a href="https://github.com" target="_blank" rel="noopener noreferrer">Repositori / GitHub</a>'
-          "</div>",
           unsafe_allow_html=True,
       )
 

@@ -8,18 +8,18 @@ import utils
 
 FEATURES = {
     "Grayscale": "fitur.grayscale",
-    "Brightness": "fitur.brightness",
-    "Contrast": "fitur.contrast",
     "Negative": "fitur.negative",
+    "Brightness": "fitur.brightness",
     "Thresholding": "fitur.thresholding",
-    "Thresholding Double": "fitur.thresholding_double",
+    "Equalization": "fitur.equalization",
+    "Edge Detection": "fitur.edge_detection",
+    "Contrast": "fitur.contrast",
     "Noise": "fitur.noise",
     "Smoothing": "fitur.smoothing",
     "Sharpening": "fitur.sharpening",
-    "Edge Detection": "fitur.edge_detection",
     "Emboss": "fitur.emboss",
+    "Thresholding Double": "fitur.thresholding_double",
     "Convolution": "fitur.convolution",
-    "Equalization": "fitur.equalization",
     "Mirroring": "fitur.mirroring",
     "Rotation": "fitur.rotation",
 }
@@ -92,14 +92,15 @@ def dialog_pustaka_gambar() -> None:
           st.session_state["galeri_last_upload_id"] = None
           st.rerun()
 
-st.title("Pengolahan Citra - Galeri Gambar")
-
 st.markdown('<span class="ipt-back-btn-marker"></span>', unsafe_allow_html=True)
 if st.button("Kembali ke Menu"):
   st.switch_page("home.py")
 
+st.title("Pengolahan Citra - Galeri Gambar")
+
+# Container 1: Khusus pemilihan sumber gambar (2 kolom)
 with st.container(border=True):
-  col_upload, col_pustaka, col_fitur = st.columns([1.2, 1.0, 1.1], gap="large")
+  col_upload, col_pustaka = st.columns([1.2, 1.0], gap="large")
 
   # Kolom 1 (Kiri): Upload Gambar
   with col_upload:
@@ -115,7 +116,7 @@ with st.container(border=True):
         label_visibility="collapsed",
     )
 
-  # Kolom 2 (Tengah): Pustaka Gambar (Pop-up Dialog)
+  # Kolom 2 (Kanan): Pustaka Gambar (Pop-up Dialog)
   with col_pustaka:
     st.markdown(
         '<div class="ipt-col-header">Pustaka Gambar</div>',
@@ -136,22 +137,6 @@ with st.container(border=True):
       aktif_path = Path(st.session_state.get("galeri_pustaka_path", ""))
       if aktif_path.is_file():
         st.caption(f"Terpilih: **{aktif_path.name}**")
-
-  # Kolom 3 (Kanan): Pilih Fitur
-  with col_fitur:
-    st.markdown(
-        '<div class="ipt-col-header">Pilih Fitur</div>', unsafe_allow_html=True
-    )
-    st.markdown('<div class="ipt-styled-select"></div>', unsafe_allow_html=True)
-    fitur_nama = st.selectbox(
-        "Pilih Fitur",
-        list(FEATURES.keys()),
-        key="galeri_pilih_fitur",
-        label_visibility="collapsed",
-    )
-
-  # Area khusus menampung slider/selectbox bawaan masing-masing modul fitur
-  param_panel = st.container()
 
 # Tentukan sumber gambar aktif (Upload baru vs Pustaka)
 img = None
@@ -186,7 +171,21 @@ elif st.session_state.get("galeri_sumber") == "pustaka":
       st.error("Gambar dari pustaka tidak dapat dibaca.")
       st.stop()
 
+# Container 2: Baru muncul setelah ada gambar (upload atau pustaka)
 if img is not None:
+  with st.container(border=True):
+    st.markdown(
+        '<div class="ipt-col-header">Pilih Fitur</div>', unsafe_allow_html=True
+    )
+    st.markdown('<div class="ipt-styled-select"></div>', unsafe_allow_html=True)
+    fitur_nama = st.selectbox(
+        "Pilih Fitur",
+        list(FEATURES.keys()),
+        key="galeri_pilih_fitur",
+        label_visibility="collapsed",
+    )
+    param_panel = st.container()
+
   mod = importlib.import_module(FEATURES[fitur_nama])
   with sidebar_to_container(param_panel):
     hasil = mod.run(img)
@@ -204,11 +203,38 @@ if img is not None:
     utils.tampil_histogram(hasil)
 
   png_bytes = utils.ke_png_bytes(hasil)
+  
+  default_nama = f"hasil_{fitur_nama.lower().replace(' ', '_')}.png"
 
+  st.markdown(
+      '<div class="ipt-save-label">Nama File Hasil (Opsional)</div>'
+      '<div class="ipt-save-hint">'
+      "Beri nama kustom sesuai keinginanmu sebelum diunduh—atau biarkan kosong "
+      f"agar otomatis tersimpan sebagai <code>{default_nama}</code>. "
+      "Format <code>.png</code> akan ditambahkan otomatis jika belum ditulis."
+      "</div>",
+      unsafe_allow_html=True,
+  )
+
+  nama_custom = st.text_input(
+      "Nama File Hasil (Opsional)",
+      placeholder=default_nama,
+      key="galeri_nama_file_hasil",
+      label_visibility="collapsed",
+  ).strip()
+
+  if nama_custom:
+    if not nama_custom.lower().endswith(".png"):
+      nama_custom = f"{nama_custom}.png"
+    nama_final = nama_custom
+  else:
+    nama_final = default_nama
+
+  st.markdown('<span class="ipt-save-btn-marker"></span>', unsafe_allow_html=True)
   st.download_button(
       "Simpan Hasil",
       data=png_bytes,
-      file_name=f"hasil_{fitur_nama.lower().replace(' ', '_')}.png",
+      file_name=nama_final,
       mime="image/png",
   )
 else:
