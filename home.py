@@ -377,8 +377,8 @@ def render_footer() -> None:
       )
       st.markdown(
               '<ul class="ipt-footer-links ipt-footer-list">'
-              "<li><span>Grayscale, Brightness &amp; Contrast</span></li>"
-              "<li><span>Negative &amp; Thresholding (1 &amp; 2 Tingkat)</span></li>"
+              "<li>Grayscale, Negative &amp; Thresholding </li>"
+              "<li> Brightness &amp; Contrast</li>"
               "<li><span>Noise, Smoothing &amp; Sharpening</span></li>"
               "<li><span>Edge Detection, Emboss &amp; Convolution</span></li>"
               "<li><span>Equalization, Mirroring &amp; Rotation</span></li>"
