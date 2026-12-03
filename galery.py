@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 import importlib
+from pathlib import Path
 import cv2
 import numpy as np
 import streamlit as st
@@ -23,6 +24,10 @@ FEATURES = {
     "Rotation": "fitur.rotation",
 }
 
+PUSTAKA_DIR = Path(__file__).resolve().parent / "assets" / "pustaka"
+PUSTAKA_DIR.mkdir(parents=True, exist_ok=True)
+SUPPORTED_EXTS = {".png", ".jpg", ".jpeg", ".bmp"}
+
 
 @contextmanager
 def sidebar_to_container(target_container):
@@ -35,39 +40,137 @@ def sidebar_to_container(target_container):
     st.sidebar = original_sidebar
 
 
-st.title("Pengolahan Citra - Galeri")
+def list_gambar_pustaka() -> list[Path]:
+  """Ambil daftar file gambar yang tersedia di folder assets/pustaka."""
+  if not PUSTAKA_DIR.is_dir():
+    return []
+  return sorted(
+      p
+      for p in PUSTAKA_DIR.iterdir()
+      if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS
+  )
 
+
+def baca_gambar_dari_path(path: Path) -> np.ndarray | None:
+  """Baca file gambar dari disk dan konversi ke format RGB."""
+  data = np.fromfile(str(path), dtype=np.uint8)
+  img_bgr = cv2.imdecode(data, cv2.IMREAD_COLOR)
+  if img_bgr is None:
+    return None
+  return cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
+
+
+@st.dialog("Pustaka Gambar", width="large")
+def dialog_pustaka_gambar() -> None:
+  """Pop-up untuk memilih gambar sampel dari folder assets/pustaka."""
+  daftar_gambar = list_gambar_pustaka()
+
+  if not daftar_gambar:
+    st.warning(
+        "Belum ada gambar di folder `assets/pustaka/`. "
+        "Tambahkan file gambar (PNG, JPG, JPEG, BMP) ke folder tersebut terlebih dahulu."
+    )
+    return
+
+  st.caption("Pilih salah satu gambar sampel di bawah ini untuk diproses:")
+  cols = st.columns(3, gap="medium")
+
+  for idx, img_path in enumerate(daftar_gambar):
+    with cols[idx % 3]:
+      with st.container(border=True):
+        thumb = baca_gambar_dari_path(img_path)
+        if thumb is not None:
+          st.image(thumb, use_container_width=True)
+        st.caption(img_path.stem.replace("_", " ").title())
+        if st.button(
+            "Pilih Gambar",
+            key=f"pilih_pustaka_{img_path.name}",
+            use_container_width=True,
+        ):
+          st.session_state["galeri_sumber"] = "pustaka"
+          st.session_state["galeri_pustaka_path"] = str(img_path)
+          st.session_state["galeri_last_upload_id"] = None
+          st.rerun()
+
+
+st.title("Pengolahan Citra - Galeri Gambar")
+
+st.markdown('<span class="ipt-back-btn-marker"></span>', unsafe_allow_html=True)
 if st.button("Kembali ke Menu"):
   st.switch_page("home.py")
 
 with st.container(border=True):
-  top_col1, top_col2 = st.columns([1.2, 1.2], gap="large")
-  with top_col1:
-    fitur_nama = st.selectbox(
-        "Pilih Fitur",
-        list(FEATURES.keys()),
-        key="galeri_pilih_fitur",
-    )
-  with top_col2:
+  col_upload, col_pustaka, col_fitur = st.columns([1.2, 1.0, 1.1], gap="large")
+
+  # Kolom 1 (Kiri): Upload Gambar
+  with col_upload:
     uploaded = st.file_uploader(
         "Upload Gambar",
         type=["png", "jpg", "jpeg", "bmp"],
         key="galeri_upload_gambar",
     )
 
+  # Kolom 2 (Tengah): Pustaka Gambar (Pop-up Dialog)
+  with col_pustaka:
+    st.markdown("**Pustaka Gambar**")
+    if st.button(
+        "Pilih dari Pustaka",
+        key="btn_buka_pustaka",
+        use_container_width=True,
+    ):
+      dialog_pustaka_gambar()
+
+    if st.session_state.get("galeri_sumber") == "pustaka":
+      aktif_path = Path(st.session_state.get("galeri_pustaka_path", ""))
+      if aktif_path.is_file():
+        st.caption(f"Terpilih: **{aktif_path.name}**")
+
+  # Kolom 3 (Kanan): Pilih Fitur
+  with col_fitur:
+    fitur_nama = st.selectbox(
+        "Pilih Fitur",
+        list(FEATURES.keys()),
+        key="galeri_pilih_fitur",
+    )
+
   # Area khusus menampung slider/selectbox bawaan masing-masing modul fitur
   param_panel = st.container()
 
-if uploaded is not None:
-  file_bytes = np.frombuffer(uploaded.read(), np.uint8)
-  img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+# Tentukan sumber gambar aktif (Upload baru vs Pustaka)
+img = None
 
-  if img is None:
+if uploaded is not None:
+  upload_id = f"{uploaded.name}_{uploaded.size}"
+  # Jika baru upload file atau belum ada sumber pustaka yang menggantikannya
+  if (
+      st.session_state.get("galeri_last_upload_id") != upload_id
+      or st.session_state.get("galeri_sumber") != "pustaka"
+  ):
+    st.session_state["galeri_sumber"] = "upload"
+    st.session_state["galeri_last_upload_id"] = upload_id
+    st.session_state["galeri_upload_bytes"] = uploaded.getvalue()
+
+if st.session_state.get("galeri_sumber") == "upload" and st.session_state.get(
+    "galeri_upload_bytes"
+):
+  file_bytes = np.frombuffer(
+      st.session_state["galeri_upload_bytes"], np.uint8
+  )
+  img_bgr = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+  if img_bgr is None:
     st.error("Gambar tidak dapat dibaca.")
     st.stop()
+  img = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
 
-  img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+elif st.session_state.get("galeri_sumber") == "pustaka":
+  pustaka_path = Path(st.session_state.get("galeri_pustaka_path", ""))
+  if pustaka_path.is_file():
+    img = baca_gambar_dari_path(pustaka_path)
+    if img is None:
+      st.error("Gambar dari pustaka tidak dapat dibaca.")
+      st.stop()
 
+if img is not None:
   mod = importlib.import_module(FEATURES[fitur_nama])
   with sidebar_to_container(param_panel):
     hasil = mod.run(img)
@@ -93,4 +196,4 @@ if uploaded is not None:
       mime="image/png",
   )
 else:
-  st.info("Silakan upload gambar terlebih dahulu.")
+  st.warning("Silakan upload gambar atau pilih dari pustaka terlebih dahulu.")

@@ -468,6 +468,73 @@ body,
   text-decoration: underline !important;
 }
 
+/* Tombol "Kembali ke Menu": putih solid saat normal, transparan + outline putih saat hover/aktif */
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button * {
+  background-color: #ffffff !important;
+  color: #061814 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button {
+  border: 1.5px solid #ffffff !important;
+  transition: all 0.2s ease !important;
+}
+
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:hover,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:active,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:focus {
+  background-color: transparent !important;
+  border: 1.5px solid #ffffff !important;
+}
+
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:hover,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:hover *,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:active,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:active *,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:focus,
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:focus * {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Pertegas warna kotak warning agar tidak terlalu pucat/kehijauan di atas latar gelap */
+div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+  border: 1px solid rgba(251, 191, 36, 0.65) !important;
+  color: #fef3c7 !important;
+}
+
+div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) * {
+  color: #fef3c7 !important;
+}
+
 @media (max-width: 900px) {
   .ipt-footer-grid {
     grid-template-columns: 1fr 1fr;
