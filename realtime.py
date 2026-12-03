@@ -62,11 +62,12 @@ class DummySidebar:
 class DummyStreamlit:
     def __init__(self, params):
         self.sidebar = DummySidebar(params)
-
-st.title("Pengolahan Citra - Real-Time")
-
+        
+st.markdown('<span class="ipt-back-btn-marker"></span>', unsafe_allow_html=True)
 if st.button("Kembali ke Menu"):
-    st.switch_page("home.py")
+  st.switch_page("home.py")
+  
+st.title("Pengolahan Citra - Real-Time")
 
 fitur_nama = st.sidebar.selectbox(
     "Pilih Fitur",

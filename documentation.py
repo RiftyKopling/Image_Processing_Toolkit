@@ -58,6 +58,17 @@ def doc_grayscale() -> None:
         "gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)",
         language="python",
     )
+    
+    st.info(
+        "`cv2.cvtColor` bekerja dengan cara mengonversi citra dari satu ruang "
+        "warna ke ruang warna lain. Pada konversi `COLOR_RGB2GRAY`, setiap piksel "
+        "berwarna (R, G, B) dihitung menjadi satu nilai keabuan menggunakan "
+        "kombinasi linear yang mempertimbangkan sensitivitas mata manusia: "
+        "Y = 0.299·R + 0.587·G + 0.114·B. Bobot hijau paling besar karena mata "
+        "manusia paling sensitif terhadap warna hijau, sedangkan biru paling "
+        "kecil. Hasilnya adalah citra single-channel 8-bit dengan rentang 0–255, "
+        "di mana 0 adalah hitam dan 255 adalah putih."
+    )
 
 # ============================================================
 # 2. BRIGHTNESS
@@ -1124,11 +1135,11 @@ def doc_rotation() -> None:
 
 def main() -> None:
     
-    st.title("Pengolahan Citra - Dokumentasi")
-    
     st.markdown('<span class="ipt-back-btn-marker"></span>', unsafe_allow_html=True)
     if st.button("Kembali ke Menu"):
         st.switch_page("home.py")
+        
+    st.title("Pengolahan Citra - Dokumentasi")
     
     kategori = st.sidebar.selectbox(
         "Dokumentasi Fitur",
