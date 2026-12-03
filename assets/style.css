@@ -16,17 +16,13 @@
   --jet-black: #081c15ff;
   --white: #ffffff;
 
-  /* Variabel khusus warna font tombol CTA (mudah diubah dari sini) */
-  --cta-text-initial: var(--jet-black); /* Warna teks & ikon saat kondisi awal (tombol putih) */
-  --cta-text-hover: var(--white);      /* Warna teks & ikon saat hover (tombol transparan) */
+  /* Variabel khusus warna font tombol CTA */
+  --cta-text-initial: var(--jet-black);
+  --cta-text-hover: var(--white);
 
   /* Ukuran & transisi global */
   --radius-card: 12px;
   --transition: 0.2s ease;
-
-  /* Variabel khusus warna font tombol CTA */
-  --cta-text-initial: var(--jet-black); /* Warna teks & ikon saat awal (tombol putih) */
-  --cta-text-hover: var(--white);      /* Warna teks & ikon saat hover (tombol transparan) */
 }
 
 /* --------------------------------------------------------------------------
@@ -210,7 +206,6 @@ body,
   line-height: 1.65;
 }
 
-/* Kontainer pembungkus tombol CTA di hero dan footer */
 .st-key-hero_actions {
   width: 100%;
   max-width: 760px;
@@ -224,7 +219,6 @@ body,
   gap: 1rem;
 }
 
-/* Bersihkan wrapper luar st.page_link agar tidak ada kotak/border ganda */
 [data-testid="stPageLink"] {
   width: 100%;
   background: transparent !important;
@@ -233,7 +227,6 @@ body,
   padding: 0 !important;
 }
 
-/* Kondisi awal tombol CTA: latar putih, garis tepi putih, teks & ikon --jet-black */
 .st-key-hero_actions [data-testid="stPageLink"] a,
 .st-key-hero_actions [data-testid="stPageLink-NavLink"] {
   display: flex !important;
@@ -257,7 +250,6 @@ body,
     transform var(--transition) !important;
 }
 
-/* Paksa semua elemen teks & ikon di dalam tombol CTA memakai warna tombol */
 .st-key-hero_actions [data-testid="stPageLink"] a *,
 .st-key-hero_actions [data-testid="stPageLink-NavLink"] * {
   color: var(--cta-text-initial) !important;
@@ -270,7 +262,6 @@ body,
   fill: var(--cta-text-initial) !important;
 }
 
-/* Kondisi hover & focus: latar transparan, garis tepi putih, teks & ikon putih */
 .st-key-hero_actions [data-testid="stPageLink"] a:hover,
 .st-key-hero_actions [data-testid="stPageLink"] a:focus-visible,
 .st-key-hero_actions [data-testid="stPageLink-NavLink"]:hover,
@@ -280,7 +271,6 @@ body,
   border: 2px solid var(--white) !important;
 }
 
-/* Paksa semua elemen teks & ikon di dalam tombol CTA saat hover menjadi putih */
 .st-key-hero_actions [data-testid="stPageLink"] a:hover *,
 .st-key-hero_actions [data-testid="stPageLink"] a:focus-visible *,
 .st-key-hero_actions [data-testid="stPageLink-NavLink"]:hover *,
@@ -366,7 +356,7 @@ body,
 }
 
 /* --------------------------------------------------------------------------
-   FOOTER MULTI-KOLOM (IMAGE PROCESSING TOOLKIT)
+   6. FOOTER MULTI-KOLOM (IMAGE PROCESSING TOOLKIT)
    -------------------------------------------------------------------------- */
 .ipt-footer {
   width: 100%;
@@ -468,15 +458,27 @@ body,
   text-decoration: underline !important;
 }
 
-/* =========================================================
-   GALERI GAMBAR — TOMBOL, KONTROL 3 KOLOM & WARNING
-   ========================================================= */
+/* --------------------------------------------------------------------------
+   7. GALERI GAMBAR — TOMBOL, KONTROL, DROPDOWN, MODAL & WARNING
+   -------------------------------------------------------------------------- */
 
-/* 1. Tombol "Kembali ke Menu" */
+/* 7.1 Tombol "Kembali ke Menu", "Pilih dari Pustaka" & "Simpan Hasil" */
 div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
   + div[data-testid="stElementContainer"]
   button,
 div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button *,
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
+  + div[data-testid="stElementContainer"]
+  button,
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
+  + div[data-testid="stElementContainer"]
+  button *,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
   + div[data-testid="stElementContainer"]
   button * {
   background-color: #ffffff !important;
@@ -487,11 +489,21 @@ div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
 
 div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
   + div[data-testid="stElementContainer"]
+  button,
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
+  + div[data-testid="stElementContainer"]
+  button,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
   button {
   border: 1.5px solid #ffffff !important;
-  transition: all 0.2s ease !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease !important;
 }
 
+/* Saat hover atau sedang ditekan (active): transparan + outline putih */
 div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
   + div[data-testid="stElementContainer"]
   button:hover,
@@ -504,19 +516,62 @@ div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
 div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
   + div[data-testid="stElementContainer"]
   button:active *,
-div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
   + div[data-testid="stElementContainer"]
-  button:focus,
-div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  button:hover,
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
   + div[data-testid="stElementContainer"]
-  button:focus * {
+  button:hover *,
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
+  + div[data-testid="stElementContainer"]
+  button:active,
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
+  + div[data-testid="stElementContainer"]
+  button:active *,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:hover,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:hover *,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:active,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:active * {
   background-color: transparent !important;
   color: #ffffff !important;
   border-color: #ffffff !important;
   opacity: 1 !important;
 }
 
-/* 2. Kotak Peringatan (st.warning) agar tegas di latar gelap */
+/* Jika hanya fokus (misalnya habis klik) tapi tidak di-hover: tetap putih */
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:focus:not(:hover),
+div[data-testid="stElementContainer"]:has(.ipt-back-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:focus:not(:hover) *,
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
+  + div[data-testid="stElementContainer"]
+  button:focus:not(:hover),
+div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
+  + div[data-testid="stElementContainer"]
+  button:focus:not(:hover) *,
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:focus:not(:hover),
+div[data-testid="stElementContainer"]:has(.ipt-save-btn-marker)
+  + div[data-testid="stElementContainer"]
+  button:focus:not(:hover) * {
+  background-color: #ffffff !important;
+  color: #061814 !important;
+  border-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* 7.2 Kotak Peringatan (st.warning) */
 div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {
   background-color: rgba(245, 158, 11, 0.22) !important;
   border: 1px solid rgba(251, 191, 36, 0.65) !important;
@@ -527,7 +582,7 @@ div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) * {
   color: #fef3c7 !important;
 }
 
-/* 3. Header Seragam & Bold untuk 3 Kolom Kontrol */
+/* 7.3 Header Seragam & Bold untuk Kontrol */
 .ipt-col-header {
   font-weight: 700 !important;
   font-size: 0.95rem !important;
@@ -536,7 +591,7 @@ div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) * {
   line-height: 1.35 !important;
 }
 
-/* 4. Kolom 1 — File Uploader (latar transparan + border tipis senada container + wrap teks) */
+/* 7.4 File Uploader (latar transparan + border tipis + wrap teks) */
 div[data-testid="stElementContainer"]:has(.ipt-styled-uploader)
   + div[data-testid="stElementContainer"]
   [data-testid="stFileUploaderDropzone"] {
@@ -599,87 +654,47 @@ div[data-testid="stElementContainer"]:has(.ipt-styled-uploader)
   border-color: #ffffff !important;
 }
 
-/* 5. Kolom 2 — Tombol "Pilih dari Pustaka" */
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button,
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button * {
+/* 7.5 Selectbox / Dropdown ("Pilih Fitur" & opsi modul) */
+[data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSelectbox"] [data-baseweb="select"] div {
+  background: #ffffff !important;
   background-color: #ffffff !important;
   color: #061814 !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+  border: 1.5px solid #ffffff !important;
+  border-radius: 0.5rem !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stSelectbox"] [data-baseweb="select"] svg {
+  color: #061814 !important;
+  fill: #061814 !important;
   opacity: 1 !important;
   font-weight: 600 !important;
 }
 
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button {
-  border: 1.5px solid #ffffff !important;
-  transition: all 0.2s ease !important;
-}
-
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button:hover,
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button:hover *,
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button:active,
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button:active *,
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button:focus,
-div[data-testid="stElementContainer"]:has(.ipt-styled-pustaka-btn)
-  + div[data-testid="stElementContainer"]
-  button:focus * {
+[data-testid="stSelectbox"] [data-baseweb="select"]:hover,
+[data-testid="stSelectbox"] [data-baseweb="select"]:hover div,
+[data-testid="stSelectbox"] [data-baseweb="select"]:focus-within,
+[data-testid="stSelectbox"] [data-baseweb="select"]:focus-within div,
+[data-testid="stSelectbox"] [data-baseweb="select"][aria-expanded="true"],
+[data-testid="stSelectbox"] [data-baseweb="select"][aria-expanded="true"] div {
+  background: transparent !important;
   background-color: transparent !important;
-  color: #ffffff !important;
   border-color: #ffffff !important;
-  opacity: 1 !important;
 }
 
-/* 6. Kolom 3 — Dropdown "Pilih Fitur" */
-div[data-testid="stElementContainer"]:has(.ipt-styled-select)
-  + div[data-testid="stElementContainer"]
-  [data-baseweb="select"] > div {
-  background-color: #ffffff !important;
-  border: 1.5px solid #ffffff !important;
-  color: #061814 !important;
-  transition: all 0.2s ease !important;
-}
-
-div[data-testid="stElementContainer"]:has(.ipt-styled-select)
-  + div[data-testid="stElementContainer"]
-  [data-baseweb="select"] > div * {
-  color: #061814 !important;
-  font-weight: 600 !important;
-}
-
-div[data-testid="stElementContainer"]:has(.ipt-styled-select)
-  + div[data-testid="stElementContainer"]
-  [data-baseweb="select"] > div:hover,
-div[data-testid="stElementContainer"]:has(.ipt-styled-select)
-  + div[data-testid="stElementContainer"]
-  [data-baseweb="select"] > div:focus-within {
-  background-color: transparent !important;
-  border: 1.5px solid #ffffff !important;
-}
-
-div[data-testid="stElementContainer"]:has(.ipt-styled-select)
-  + div[data-testid="stElementContainer"]
-  [data-baseweb="select"] > div:hover *,
-div[data-testid="stElementContainer"]:has(.ipt-styled-select)
-  + div[data-testid="stElementContainer"]
-  [data-baseweb="select"] > div:focus-within * {
+[data-testid="stSelectbox"] [data-baseweb="select"]:hover *,
+[data-testid="stSelectbox"] [data-baseweb="select"]:focus-within *,
+[data-testid="stSelectbox"] [data-baseweb="select"][aria-expanded="true"] * {
   color: #ffffff !important;
+  fill: #ffffff !important;
 }
 
-/* Menu opsi dropdown saat dibuka */
+/* Menu opsi dropdown yang terbuka */
 div[data-baseweb="popover"] ul[role="listbox"],
 div[data-baseweb="popover"] div[role="listbox"] {
   background-color: #0b231e !important;
@@ -697,22 +712,103 @@ div[data-baseweb="popover"] li[aria-selected="true"] {
   color: #ffffff !important;
 }
 
+/* 7.6 Seragamkan tinggi kartu di dalam modal Pustaka Gambar */
+div[data-testid="stDialog"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+div[data-testid="stDialog"] [data-testid="stVerticalBlockBorderWrapper"] {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+div[data-testid="stDialog"] [data-testid="stVerticalBlockBorderWrapper"] > div {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+div[data-testid="stDialog"] [data-testid="stImage"] img {
+  height: 110px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0.35rem !important;
+}
+
+/* Samakan tinggi label/caption nama gambar agar tidak bikin kotak melar */
+div[data-testid="stDialog"] [data-testid="stCaptionContainer"] {
+  min-height: 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+div[data-testid="stDialog"] [data-testid="stCaptionContainer"] p {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin-bottom: 0.35rem !important;
+}
+
+/* Dorong tombol Pilih ke dasar kartu agar sejajar rata bawah */
+div[data-testid="stDialog"] [data-testid="stElementContainer"]:last-child {
+  margin-top: auto !important;
+}
+/* 
+
+/* 7.7 Label, keterangan & input nama file hasil */
+.ipt-save-label {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.2rem !important;
+  line-height: 1.35 !important;
+}
+
+.ipt-save-hint {
+  font-size: 0.88rem !important;
+  color: rgba(216, 243, 220, 0.85) !important;
+  margin-bottom: 0.5rem !important;
+  line-height: 1.5 !important;
+}
+
+.ipt-save-hint code {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  padding: 0.1rem 0.35rem !important;
+  border-radius: 0.25rem !important;
+  font-size: 0.84rem !important;
+}
+
+div[data-testid="stTextInput"] input {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.2s ease !important;
+}
+
+div[data-testid="stTextInput"] input::placeholder {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+div[data-testid="stTextInput"] input:hover,
+div[data-testid="stTextInput"] input:focus {
+  background-color: transparent !important;
+  border-color: #ffffff !important;
+}
+
+--------------------------------------------------------------------------
+   8. RESPONSIF & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .ipt-footer-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 560px) {
-  .ipt-footer-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   7. RESPONSIF & ACCESSIBILITY
-   -------------------------------------------------------------------------- */
 @media (max-width: 760px) {
   [data-testid="stMainBlockContainer"] {
     padding: 1.25rem 1rem 2rem;
@@ -738,6 +834,13 @@ div[data-baseweb="popover"] li[aria-selected="true"] {
   .st-key-hero_actions [data-testid="stColumn"] {
     width: 100% !important;
     flex: 1 1 100% !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .ipt-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
