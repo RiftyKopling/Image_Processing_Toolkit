@@ -1,0 +1,528 @@
+/* ==========================================================================
+   IMAGE PROCESSING TOOLKIT — STYLESHEET UTAMA (BERSIH & TERSTRUKTUR)
+   ========================================================================== */
+
+:root {
+  /* Palet gradasi & permukaan utama */
+  --frosted-mint: #d8f3dcff;
+  --celadon: #b7e4c7ff;
+  --celadon-2: #95d5b2ff;
+  --mint-leaf: #74c69dff;
+  --mint-leaf-2: #52b788ff;
+  --sea-green: #40916cff;
+  --dark-emerald: #2d6a4fff;
+  --pine-teal: #1b4332ff;
+  --evergreen: #081c15ff;
+  --jet-black: #081c15ff;
+  --white: #ffffff;
+
+  /* Variabel khusus warna font tombol CTA (mudah diubah dari sini) */
+  --cta-text-initial: var(--jet-black); /* Warna teks & ikon saat kondisi awal (tombol putih) */
+  --cta-text-hover: var(--white);      /* Warna teks & ikon saat hover (tombol transparan) */
+
+  /* Ukuran & transisi global */
+  --radius-card: 12px;
+  --transition: 0.2s ease;
+
+  /* Variabel khusus warna font tombol CTA */
+  --cta-text-initial: var(--jet-black); /* Warna teks & ikon saat awal (tombol putih) */
+  --cta-text-hover: var(--white);      /* Warna teks & ikon saat hover (tombol transparan) */
+}
+
+/* --------------------------------------------------------------------------
+   1. LATAR BELAKANG HALAMAN & TEKS UMUM
+   -------------------------------------------------------------------------- */
+html,
+body,
+[data-testid="stApp"] {
+  min-height: 100%;
+  background: linear-gradient(
+    155deg,
+    var(--jet-black) 0%,
+    var(--evergreen) 20%,
+    var(--pine-teal) 70%,
+    var(--sea-green) 100%
+  ) !important;
+  color: var(--frosted-mint) !important;
+  font-family: -apple-system, "Segoe UI", system-ui, Arial, sans-serif;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+  background: transparent !important;
+  color: var(--frosted-mint) !important;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1280px;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4,
+[data-testid="stMain"] p,
+[data-testid="stMain"] label {
+  color: var(--frosted-mint);
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADER, TOOLBAR & MENU POPOVER
+   -------------------------------------------------------------------------- */
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+
+[data-testid="stHeader"] svg,
+[data-testid="stToolbar"] svg,
+[data-testid="stHeader"] button,
+[data-testid="stToolbar"] button {
+  color: var(--frosted-mint) !important;
+  fill: currentColor;
+}
+
+[data-testid="stHeader"] button:hover,
+[data-testid="stToolbar"] button:hover {
+  background-color: var(--dark-emerald) !important;
+}
+
+[data-testid="stPopoverContent"],
+[data-testid="stMainMenuPopover"],
+[role="menu"] {
+  background-color: var(--pine-teal) !important;
+  border: 1px solid var(--sea-green) !important;
+  color: var(--frosted-mint) !important;
+}
+
+[role="menuitem"],
+[role="menu"] button {
+  color: var(--frosted-mint) !important;
+}
+
+[role="menuitem"]:hover,
+[role="menu"] button:hover {
+  background-color: var(--dark-emerald) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. SIDEBAR & NAVIGASI HALAMAN
+   -------------------------------------------------------------------------- */
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"],
+[data-testid="stSidebar"] > div:first-child {
+  background-color: var(--evergreen) !important;
+  color: var(--frosted-mint) !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebarNav"] {
+  color: var(--frosted-mint) !important;
+}
+
+[data-testid="stSidebarNavSeparator"],
+[data-testid="stSidebarNavGroupHeader"] {
+  color: var(--celadon-2) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-testid="stSidebarNav"] a {
+  color: var(--celadon) !important;
+  border-radius: 8px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+[data-testid="stSidebarNav"] a:hover,
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background-color: var(--dark-emerald) !important;
+  color: var(--frosted-mint) !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  font-weight: 700;
+  border-left: 3px solid var(--mint-leaf);
+}
+
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="collapsedControl"] button {
+  background-color: var(--pine-teal) !important;
+  color: var(--frosted-mint) !important;
+  border: 1px solid var(--sea-green) !important;
+  border-radius: 8px !important;
+}
+
+[data-testid="stDivider"] hr {
+  border-color: var(--sea-green) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO SECTION & TOMBOL CTA (st.page_link)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3.5rem 1rem 1.5rem;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  margin: 0;
+  color: var(--frosted-mint) !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.hero-title {
+  max-width: 900px;
+  margin: 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 3px solid var(--mint-leaf-2);
+  color: var(--frosted-mint) !important;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.hero-title .highlight {
+  color: var(--celadon-2) !important;
+}
+
+.hero-subtitle {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--celadon) !important;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.65;
+}
+
+/* Kontainer pembungkus tombol CTA di hero dan footer */
+.st-key-hero_actions {
+  width: 100%;
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.st-key-hero_actions [data-testid="stHorizontalBlock"] {
+  align-items: stretch;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Bersihkan wrapper luar st.page_link agar tidak ada kotak/border ganda */
+[data-testid="stPageLink"] {
+  width: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Kondisi awal tombol CTA: latar putih, garis tepi putih, teks & ikon --jet-black */
+.st-key-hero_actions [data-testid="stPageLink"] a,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"] {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: var(--radius-card) !important;
+  background-color: var(--white) !important;
+  color: var(--cta-text-initial) !important;
+  border: 2px solid var(--white) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition) !important;
+}
+
+/* Paksa semua elemen teks & ikon di dalam tombol CTA memakai warna tombol */
+.st-key-hero_actions [data-testid="stPageLink"] a *,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"] * {
+  color: var(--cta-text-initial) !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+.st-key-hero_actions [data-testid="stPageLink"] a svg,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"] svg {
+  fill: var(--cta-text-initial) !important;
+}
+
+/* Kondisi hover & focus: latar transparan, garis tepi putih, teks & ikon putih */
+.st-key-hero_actions [data-testid="stPageLink"] a:hover,
+.st-key-hero_actions [data-testid="stPageLink"] a:focus-visible,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"]:hover,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"]:focus-visible {
+  background-color: transparent !important;
+  color: var(--cta-text-hover) !important;
+  border: 2px solid var(--white) !important;
+}
+
+/* Paksa semua elemen teks & ikon di dalam tombol CTA saat hover menjadi putih */
+.st-key-hero_actions [data-testid="stPageLink"] a:hover *,
+.st-key-hero_actions [data-testid="stPageLink"] a:focus-visible *,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"]:hover *,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"]:focus-visible * {
+  color: var(--cta-text-hover) !important;
+}
+
+.st-key-hero_actions [data-testid="stPageLink"] a:hover svg,
+.st-key-hero_actions [data-testid="stPageLink"] a:focus-visible svg,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"]:hover svg,
+.st-key-hero_actions [data-testid="stPageLink-NavLink"]:focus-visible svg {
+  fill: var(--cta-text-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. FITUR UNGGULAN — KARTU SERAGAM
+   -------------------------------------------------------------------------- */
+.features-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 3rem 0 1.5rem;
+  text-align: center;
+}
+
+.features-heading {
+  width: 100%;
+  margin: 0 0 0.45rem;
+  color: var(--frosted-mint) !important;
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-align: center !important;
+}
+
+.features-subheading {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto !important;
+  color: var(--celadon) !important;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-align: center !important;
+}
+
+[data-testid="stHorizontalBlock"]:has(.feature-description) {
+  align-items: stretch !important;
+}
+
+[data-testid="stHorizontalBlock"]:has(.feature-description) > [data-testid="stColumn"] {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+[data-testid="stHorizontalBlock"]:has(.feature-description) > [data-testid="stColumn"] > div,
+[data-testid="stHorizontalBlock"]:has(.feature-description) > [data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: var(--pine-teal) !important;
+  border: 1px solid var(--sea-green) !important;
+  border-radius: var(--radius-card) !important;
+}
+
+[data-testid="stHorizontalBlock"]:has(.feature-description) [data-testid="stVerticalBlock"] {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] h4 {
+  color: var(--frosted-mint) !important;
+  margin-bottom: 0.35rem;
+}
+
+.feature-description {
+  color: var(--celadon) !important;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  flex-grow: 1;
+  min-height: 4.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER MULTI-KOLOM (IMAGE PROCESSING TOOLKIT)
+   -------------------------------------------------------------------------- */
+.ipt-footer {
+  width: 100%;
+  padding: 1.5rem 0.5rem 0.5rem;
+  color: var(--celadon);
+}
+
+.ipt-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.ipt-footer-title {
+  margin: 0 0 0.85rem;
+  color: var(--frosted-mint) !important;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ipt-footer-text {
+  margin: 0 0 0.65rem;
+  color: var(--celadon) !important;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ipt-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.ipt-footer-links a,
+.ipt-footer-links span {
+  color: var(--celadon) !important;
+  text-decoration: none;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.ipt-footer-list {
+  list-style-type: disc !important;
+  padding-left: 1.15rem !important;
+}
+
+.ipt-footer-list li {
+  display: list-item !important;
+}
+
+.ipt-footer-links a:hover {
+  color: var(--frosted-mint) !important;
+  text-decoration: underline;
+}
+
+.ipt-footer-divider {
+  border: 0;
+  border-top: 1px solid var(--sea-green);
+  margin: 2rem 0 1.25rem;
+}
+
+.ipt-footer-bottom {
+  text-align: center;
+}
+
+.ipt-footer-copyright {
+  margin: 0;
+  color: var(--frosted-mint) !important;
+  font-size: 0.9rem;
+}
+
+.ipt-footer-subcopy {
+  margin: 0.35rem 0 0;
+  color: var(--celadon-2) !important;
+  font-size: 0.82rem;
+}
+
+.st-key-footer_nav [data-testid="stPageLink-NavLink"] {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--celadon) !important;
+  justify-content: flex-start !important;
+  padding: 0.15rem 0 !important;
+  min-height: unset !important;
+  font-weight: 500 !important;
+}
+
+.st-key-footer_nav [data-testid="stPageLink-NavLink"] * {
+  color: var(--celadon) !important;
+}
+
+.st-key-footer_nav [data-testid="stPageLink-NavLink"]:hover,
+.st-key-footer_nav [data-testid="stPageLink-NavLink"]:hover * {
+  color: var(--frosted-mint) !important;
+  text-decoration: underline !important;
+}
+
+@media (max-width: 900px) {
+  .ipt-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ipt-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIF & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .hero-section {
+    padding-top: 2.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .features-intro {
+    margin-top: 2.25rem;
+  }
+
+  .st-key-hero_actions [data-testid="stHorizontalBlock"] {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .st-key-hero_actions [data-testid="stColumn"] {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"] {
+  display: none;
+}

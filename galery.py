@@ -1,8 +1,8 @@
-
-import streamlit as st
+from contextlib import contextmanager
+import importlib
 import cv2
 import numpy as np
-import importlib
+import streamlit as st
 import utils
 
 FEATURES = {
@@ -23,58 +23,74 @@ FEATURES = {
     "Rotation": "fitur.rotation",
 }
 
-st.set_page_config(
-    page_title="Galeri Gambar",
-    layout="wide"
-)
+
+@contextmanager
+def sidebar_to_container(target_container):
+  """Arahkan pemanggilan st.sidebar.* sementara ke container di halaman utama."""
+  original_sidebar = st.sidebar
+  st.sidebar = target_container
+  try:
+    yield
+  finally:
+    st.sidebar = original_sidebar
+
 
 st.title("Pengolahan Citra - Galeri")
 
 if st.button("Kembali ke Menu"):
-    st.switch_page("home.py")
+  st.switch_page("home.py")
 
-fitur_nama = st.sidebar.selectbox(
-    "Pilih Fitur",
-    list(FEATURES.keys())
-)
+with st.container(border=True):
+  top_col1, top_col2 = st.columns([1.2, 1.2], gap="large")
+  with top_col1:
+    fitur_nama = st.selectbox(
+        "Pilih Fitur",
+        list(FEATURES.keys()),
+        key="galeri_pilih_fitur",
+    )
+  with top_col2:
+    uploaded = st.file_uploader(
+        "Upload Gambar",
+        type=["png", "jpg", "jpeg", "bmp"],
+        key="galeri_upload_gambar",
+    )
 
-uploaded = st.sidebar.file_uploader(
-    "Upload Gambar",
-    type=["png", "jpg", "jpeg"]
-)
+  # Area khusus menampung slider/selectbox bawaan masing-masing modul fitur
+  param_panel = st.container()
 
 if uploaded is not None:
-    file_bytes = np.frombuffer(uploaded.read(), np.uint8)
-    img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+  file_bytes = np.frombuffer(uploaded.read(), np.uint8)
+  img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
 
-    if img is None:
-        st.error("Gambar tidak dapat dibaca.")
-        st.stop()
+  if img is None:
+    st.error("Gambar tidak dapat dibaca.")
+    st.stop()
 
-    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+  img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
-    mod = importlib.import_module(FEATURES[fitur_nama])
+  mod = importlib.import_module(FEATURES[fitur_nama])
+  with sidebar_to_container(param_panel):
     hasil = mod.run(img)
 
-    col1, col2 = st.columns(2)
+  col1, col2 = st.columns(2, gap="large")
 
-    with col1:
-        st.subheader("Citra Asli")
-        st.image(img, width="stretch")
-        utils.tampil_histogram(img)
+  with col1:
+    st.subheader("Citra Asli")
+    st.image(img, use_container_width=True)
+    utils.tampil_histogram(img)
 
-    with col2:
-        st.subheader("Citra Hasil")
-        st.image(hasil, width="stretch")
-        utils.tampil_histogram(hasil)
+  with col2:
+    st.subheader("Citra Hasil")
+    st.image(hasil, use_container_width=True)
+    utils.tampil_histogram(hasil)
 
-    png_bytes = utils.ke_png_bytes(hasil)
+  png_bytes = utils.ke_png_bytes(hasil)
 
-    st.download_button(
-        "Simpan Hasil",
-        data=png_bytes,
-        file_name=f"hasil_{fitur_nama.lower().replace(' ', '_')}.png",
-        mime="image/png"
-    )
+  st.download_button(
+      "Simpan Hasil",
+      data=png_bytes,
+      file_name=f"hasil_{fitur_nama.lower().replace(' ', '_')}.png",
+      mime="image/png",
+  )
 else:
-    st.info("Silakan upload gambar terlebih dahulu.")
+  st.info("Silakan upload gambar terlebih dahulu.")
