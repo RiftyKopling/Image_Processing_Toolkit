@@ -206,3 +206,5 @@ Aplikasi menyediakan 15 fitur pengolahan citra:
 - Hasil pengolahan dapat diunduh dalam format PNG.
 - File `__pycache__` dan bytecode Python tidak perlu dimasukkan ke repository Git.
 - Dokumentasi OpenCV https://docs.opencv.org/3.4.2/de/d25/imgproc_color_conversions.html
+- Sumber pustaka Gambar : https://sipi.usc.edu/database/, 
+                          https://testimages.org/

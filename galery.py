@@ -26,7 +26,7 @@ FEATURES = {
 
 PUSTAKA_DIR = Path(__file__).resolve().parent / "assets" / "pustaka"
 PUSTAKA_DIR.mkdir(parents=True, exist_ok=True)
-SUPPORTED_EXTS = {".png", ".jpg", ".jpeg", ".bmp"}
+SUPPORTED_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tiff"}
 
 
 @contextmanager
@@ -67,7 +67,7 @@ def dialog_pustaka_gambar() -> None:
   if not daftar_gambar:
     st.warning(
         "Belum ada gambar di folder `assets/pustaka/`. "
-        "Tambahkan file gambar (PNG, JPG, JPEG, BMP) ke folder tersebut terlebih dahulu."
+        "Tambahkan file gambar (PNG, JPG, JPEG, BMP, tiff) ke folder tersebut terlebih dahulu."
     )
     return
 
@@ -110,7 +110,7 @@ with st.container(border=True):
     st.markdown('<div class="ipt-styled-uploader"></div>', unsafe_allow_html=True)
     uploaded = st.file_uploader(
         "Upload Gambar",
-        type=["png", "jpg", "jpeg", "bmp"],
+        type=["png", "jpg", "jpeg", "bmp", "tiff"],
         key="galeri_upload_gambar",
         label_visibility="collapsed",
     )
