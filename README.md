@@ -1,6 +1,6 @@
 # Image Processing Toolkit
 
-Aplikasi pengolahan citra digital berbasis Python, Streamlit, dan OpenCV. Aplikasi menyediakan 15 fitur pengolahan citra dengan antarmuka interaktif melalui halaman beranda, galeri gambar (termasuk pustaka citra uji dan unggah berkas), kamera real-time, serta dokumentasi fitur—lengkap dengan visualisasi citra asli, citra hasil, histogram, opsi nama file kustom saat mengunduh hasil PNG, dan tautan ke [Product Requirements Document](docs/PRD_Aplikasi_Pengolahan_Citra.md).
+Aplikasi pengolahan citra digital berbasis Python, Streamlit, dan OpenCV. Aplikasi menyediakan 15 fitur pengolahan citra dengan antarmuka interaktif melalui halaman beranda, galeri gambar (termasuk pustaka citra uji dan unggah berkas), kamera real-time, serta dokumentasi fitur. Lengkap dengan visualisasi citra asli, citra hasil, histogram, opsi nama file kustom saat mengunduh hasil PNG.
 
 ## 1. Persyaratan Sistem
 
