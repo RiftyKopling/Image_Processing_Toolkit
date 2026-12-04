@@ -208,13 +208,30 @@ Aplikasi menyediakan 15 fitur pengolahan citra:
 - Matplotlib
 - Streamlit-WebRTC & PyAV
 
+## 12. Referensi Dokumentasi OpenCV
+
+| Fitur / Topik | Fungsi / Modul OpenCV | Dokumentasi |
+|---|---|---|
+| Gambaran Umum Image Processing | `imgproc` Module | [Lihat Dokumentasi](https://docs.opencv.org/3.4.20/d2/d96/tutorial_py_table_of_contents_imgproc.html) |
+| Grayscale | `cvtColor` | [Lihat Dokumentasi](https://docs.opencv.org/3.2.0/de/d25/imgproc_color_conversions.html) |
+| Brightness & Contrast | `convertScaleAbs` | [Lihat Dokumentasi](https://docs.opencv.org/3.0-last-rst/modules/core/doc/operations_on_arrays.html#void%20convertScaleAbs(InputArray%20src,%20OutputArray%20dst,%20double%20alpha,%20double%20beta)) |
+| Negative | Operasi Bitwise (`bitwise_not`) | [Lihat Dokumentasi](https://docs.opencv.org/4.10.0/d2/d18/group__core__hal__interface__logical.html) |
+| Thresholding | `threshold` | [Lihat Dokumentasi](https://docs.opencv.org/3.4.9/d7/d1b/group__imgproc__misc.html#ggaa9e58d2860d4afa658ef70a9b1115576a147222a96556ebc1d948b372bcd7ac59) |
+| Thresholding Double | Operasi Array (`inRange` / Thresholding) | [Lihat Dokumentasi](https://docs.opencv.org/3.4.4/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981) |
+| Smoothing (Mean / Box) | `blur` | [Lihat Dokumentasi](https://docs.opencv.org/4.13.0/d4/d86/group__imgproc__filter.html#ga8c45db9afe636703801b0b2e440fce37) |
+| Smoothing (Gaussian) | `GaussianBlur` | [Lihat Dokumentasi](https://docs.opencv.org/4.13.0/d4/d86/group__imgproc__filter.html#gae8bdcd9154ed5ca3cbc1766d960f45c1) |
+| Smoothing (Median) | `medianBlur` | [Lihat Dokumentasi](https://docs.opencv.org/4.13.0/d4/d86/group__imgproc__filter.html#ga564869aa33e58769b4469101aac458f9) |
+| Sharpening, Emboss, Convolution & Prewitt/Roberts | `filter2D` | [Lihat Dokumentasi](https://docs.opencv.org/4.11.0/d4/dbd/tutorial_filter_2d.html) |
+| Edge Detection (Sobel) | `Sobel` | [Lihat Dokumentasi](https://docs.opencv.org/5.0/main_modules/namespace_cv.html#group__imgproc__filter_1gacea54f142e81b6758cb6f375ce782c8d) |
+| Edge Detection (Laplacian) | `Laplacian` | [Lihat Dokumentasi](https://docs.opencv.org/3.4.17/d5/db5/tutorial_laplace_operator.html) |
+| Equalization | `equalizeHist` | [Lihat Dokumentasi](https://docs.opencv.org/4.13.0/d4/d1b/tutorial_histogram_equalization.html) |
+
 ## Catatan & Sumber Referensi
 
 - Setiap fitur memiliki file Python tersendiri di dalam folder `fitur/`.
 - Setiap fitur menggunakan satu fungsi utama bernama `run(image)`.
 - Spesifikasi perancangan aplikasi tersedia di [docs/PRD_Aplikasi_Pengolahan_Citra.md](docs/PRD_Aplikasi_Pengolahan_Citra.md).
 - File `__pycache__` dan bytecode Python tidak perlu dimasukkan ke repository Git (diatur melalui `.gitignore`).
-- Dokumentasi OpenCV: https://docs.opencv.org/3.4.2/de/d25/imgproc_color_conversions.html
 - Sumber pustaka citra uji (digunakan untuk keperluan pembelajaran dan demonstrasi pengolahan citra):
   - [USC-SIPI Image Database](https://sipi.usc.edu/database/)
   - [TestImages](https://testimages.org/)
