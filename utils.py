@@ -6,14 +6,15 @@ import streamlit as st
 
 def tampil_histogram(img):
     """Tampilkan histogram gambar menggunakan matplotlib, mengembalikan figure."""
-    # Pastikan gambar dalam format RGB
+    # Cek 2D (grayscale) atau 3D (RGB)
     if len(img.shape) == 2:
-        # Grayscale
+        # Grayscale: Hitung & plot histogram grayscale (1 channel)
         hist = cv2.calcHist([img], [0], None, [256], [0, 256])
         fig, ax = plt.subplots()
         ax.plot(hist, color='k')
         ax.set_xlim([0, 256])
     else:
+        # Hitung & plot histogram per channel R, G, B
         colors = ('r', 'g', 'b')
         fig, ax = plt.subplots()
         for i, col in enumerate(colors):
@@ -30,6 +31,7 @@ def ke_png_bytes(img):
         img_bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
     else:
         img_bgr = img
+    # Encode buffer ke format PNG lalu ubah ke bytes
     success, buf = cv2.imencode('.png', img_bgr)
     if not success:
         raise RuntimeError('Failed to encode image to PNG')
