@@ -1,7 +1,6 @@
-
 # Image Processing Toolkit
 
-Aplikasi pengolahan citra digital berbasis Python, Streamlit, dan OpenCV. Aplikasi menyediakan 15 fitur pengolahan citra dengan antarmuka sederhana, dilengkapi visualisasi citra asli, citra hasil, histogram, dan fitur download hasil dalam format PNG.
+Aplikasi pengolahan citra digital berbasis Python, Streamlit, dan OpenCV. Aplikasi menyediakan 15 fitur pengolahan citra dengan antarmuka interaktif melalui halaman beranda, galeri gambar (termasuk pustaka citra uji dan unggah berkas), kamera real-time, serta dokumentasi fitur—lengkap dengan visualisasi citra asli, citra hasil, histogram, opsi nama file kustom saat mengunduh hasil PNG, dan tautan ke [Product Requirements Document](docs/PRD_Aplikasi_Pengolahan_Citra.md).
 
 ## 1. Persyaratan Sistem
 
@@ -10,7 +9,7 @@ Pastikan perangkat sudah memiliki:
 - Python 3.10 atau lebih baru.
 - pip (Python Package Installer).
 - Browser seperti Google Chrome atau Microsoft Edge.
-- Koneksi internet untuk instalasi library.
+- Koneksi internet untuk instalasi library (dan akses kamera jika menggunakan mode kamera real-time).
 
 ## 2. Struktur Proyek
 
@@ -19,30 +18,38 @@ Pastikan struktur folder proyek seperti berikut:
 ```text
 Image_Processing_Toolkit/
 │
+├── .streamlit/
+├── assets/
+│   ├── style.css
+│   ├── pustaka/         // berisi gambar pustaka citra uji untuk dipilih di modal galeri
+│   └── beranda/         // berisi gambar before-after untuk pratinjau fitur di beranda
+├── docs/
+│   └── PRD_Aplikasi_Pengolahan_Citra.md
+├── fitur/
+│   ├── __init__.py
+│   ├── grayscale.py
+│   ├── brightness.py
+│   ├── contrast.py
+│   ├── negative.py
+│   ├── thresholding.py
+│   ├── thresholding_double.py
+│   ├── noise.py
+│   ├── smoothing.py
+│   ├── sharpening.py
+│   ├── edge_detection.py
+│   ├── emboss.py
+│   ├── convolution.py
+│   ├── equalization.py
+│   ├── mirroring.py
+│   └── rotation.py
+├── .gitignore
 ├── app.py
 ├── home.py
-├── realtime.py
 ├── galery.py
+├── realtime.py
+├── documentation.py
 ├── utils.py
-├── requirements.txt
-│
-└── fitur/
-    ├── __init__.py
-    ├── grayscale.py
-    ├── brightness.py
-    ├── contrast.py
-    ├── negative.py
-    ├── thresholding.py
-    ├── thresholding_double.py
-    ├── noise.py
-    ├── smoothing.py
-    ├── sharpening.py
-    ├── edge_detection.py
-    ├── emboss.py
-    ├── convolution.py
-    ├── equalization.py
-    ├── mirroring.py
-    └── rotation.py
+└── requirements.txt
 ```
 
 ## 3. Clone Repository
@@ -72,6 +79,8 @@ streamlit
 opencv-python-headless
 numpy
 matplotlib
+streamlit-webrtc
+av
 ```
 
 Keterangan:
@@ -79,9 +88,11 @@ Keterangan:
 | Library | Fungsi |
 |---|---|
 | Streamlit | Membuat antarmuka aplikasi web |
-| OpenCV | Melakukan pemrosesan citra digital |
+| OpenCV (`opencv-python-headless`) | Melakukan pemrosesan citra digital |
 | NumPy | Operasi array dan matriks |
 | Matplotlib | Membuat visualisasi histogram |
+| Streamlit-WebRTC | Streaming video kamera secara real-time di browser |
+| PyAV (`av`) | Konversi dan penanganan frame video kamera |
 
 ## 5. Instalasi Library
 
@@ -108,7 +119,7 @@ Tunggu sampai proses instalasi selesai.
 Pastikan seluruh library berhasil terpasang dengan menjalankan:
 
 ```bash
-python -c "import streamlit, cv2, numpy, matplotlib; print('Semua library berhasil diimpor')"
+python -c "import streamlit, cv2, numpy, matplotlib, streamlit_webrtc, av; print('Semua library berhasil diimpor')"
 ```
 
 Jika berhasil, terminal akan menampilkan:
@@ -143,12 +154,12 @@ Aplikasi pengolahan citra siap digunakan.
 
 Langkah penggunaan aplikasi:
 
-1. Upload gambar dengan format JPG atau PNG.
-2. Pilih salah satu dari 15 fitur pengolahan citra melalui sidebar.
-3. Atur parameter pengolahan jika fitur menyediakan slider atau pilihan.
+1. Buka aplikasi dan navigasikan ke menu **Galeri** atau **Kamera Langsung** (atau baca penjelasan algoritma di **Dokumentasi**).
+2. Di halaman **Galeri**, pilih gambar dari **Pustaka** atau unggah gambar sendiri (JPG/PNG), lalu pilih salah satu dari 15 fitur pengolahan citra.
+3. Atur parameter pengolahan melalui panel kontrol di halaman utama jika fitur menyediakan slider atau pilihan.
 4. Amati perbandingan citra asli dan citra hasil.
-5. Perhatikan histogram untuk melihat distribusi intensitas piksel.
-6. Klik tombol **Simpan Hasil** untuk mengunduh hasil pengolahan dalam format PNG.
+5. Perhatikan histogram untuk melihat distribusi intensitas piksel (atau perbarui histogram real-time pada mode kamera langsung).
+6. Atur nama file hasil (opsional) dan klik tombol **Simpan Hasil** untuk mengunduh hasil pengolahan dalam format PNG.
 
 ## 9. Menghentikan Aplikasi
 
@@ -195,16 +206,17 @@ Aplikasi menyediakan 15 fitur pengolahan citra:
 - OpenCV
 - NumPy
 - Matplotlib
+- Streamlit-WebRTC & PyAV
 
-## Catatan
+## Catatan & Sumber Referensi
 
 - Setiap fitur memiliki file Python tersendiri di dalam folder `fitur/`.
 - Setiap fitur menggunakan satu fungsi utama bernama `run(image)`.
-- Algoritma pengolahan citra menggunakan fungsi OpenCV.
-- NumPy digunakan untuk kebutuhan array dan matriks dasar.
-- Histogram ditampilkan menggunakan Matplotlib.
-- Hasil pengolahan dapat diunduh dalam format PNG.
-- File `__pycache__` dan bytecode Python tidak perlu dimasukkan ke repository Git.
-- Dokumentasi OpenCV https://docs.opencv.org/3.4.2/de/d25/imgproc_color_conversions.html
-- Sumber pustaka Gambar : https://sipi.usc.edu/database/, 
-                          https://testimages.org/
+- Spesifikasi perancangan aplikasi tersedia di [docs/PRD_Aplikasi_Pengolahan_Citra.md](docs/PRD_Aplikasi_Pengolahan_Citra.md).
+- File `__pycache__` dan bytecode Python tidak perlu dimasukkan ke repository Git (diatur melalui `.gitignore`).
+- Dokumentasi OpenCV: https://docs.opencv.org/3.4.2/de/d25/imgproc_color_conversions.html
+- Sumber pustaka citra uji (digunakan untuk keperluan pembelajaran dan demonstrasi pengolahan citra):
+  - [USC-SIPI Image Database](https://sipi.usc.edu/database/)
+  - [TestImages](https://testimages.org/)
+  - [Koleksi Citra Uji – Rinaldi Munir (STEI ITB)](https://informatika.stei.itb.ac.id/~rinaldi.munir/Koleksi/Citra%20Uji/CitraUji.htm)
+  - [Waterloo Image Repository](https://links.uwaterloo.ca/Repository.html)
