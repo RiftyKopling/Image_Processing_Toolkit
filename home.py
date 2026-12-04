@@ -402,8 +402,19 @@ def render_footer() -> None:
 
   with col_team:
       st.markdown(
-          '<p class="ipt-footer-title">Informasi Tim Pengembang </p>',
+          '<p class="ipt-footer-title">Informasi Tim Pengembang</p>',
           unsafe_allow_html=True,
+      )
+      st.markdown(
+          '<p class="ipt-footer-text">Kode sumber proyek dan dokumentasi lengkap'
+          " tersedia pada repositori GitHub.</p>",
+          unsafe_allow_html=True,
+      )
+      st.link_button(
+          "Lihat Repositori GitHub",
+          url="https://github.com/RiftyKopling/Image_Processing_Toolkit",
+          icon=":material/code:",
+          use_container_width=True,
       )
 
   st.divider()
