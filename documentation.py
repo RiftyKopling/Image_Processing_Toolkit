@@ -1133,35 +1133,50 @@ def doc_rotation() -> None:
 # MAIN
 # ============================================================
 
+# ============================================================
+# MAIN
+# ============================================================
+
 def main() -> None:
-    
-    st.markdown('<span class="ipt-back-btn-marker"></span>', unsafe_allow_html=True)
-    if st.button("Kembali ke Menu"):
-        st.switch_page("home.py")
-        
-    st.title("Pengolahan Citra - Dokumentasi")
-    
-    kategori = st.sidebar.selectbox(
+  st.markdown('<span class="ipt-back-btn-marker"></span>', unsafe_allow_html=True)
+  if st.button("Kembali ke Menu"):
+    st.switch_page("home.py")
+
+  st.title("Pengolahan Citra - Dokumentasi")
+
+  with st.container(border=True):
+    st.markdown(
+        '<div class="ipt-col-header">Dokumentasi Fitur</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown('<div class="ipt-styled-select"></div>', unsafe_allow_html=True)
+    kategori = st.selectbox(
         "Dokumentasi Fitur",
         KATEGORI,
+        key="doc_pilih_fitur",
+        label_visibility="collapsed",
     )
 
-    dispatch = {
-        "Grayscale": doc_grayscale,
-        "Brightness": doc_brightness,
-        "Contrast": doc_contrast,
-        "Negative": doc_negative,
-        "Thresholding": doc_thresholding,
-        "Thresholding Double": doc_thresholding_double,
-        "Noise": doc_noise,
-        "Smoothing": doc_smoothing,
-        "Sharpening": doc_sharpening,
-        "Edge Detection": doc_edge_detection,
-        "Emboss": doc_emboss,
-        "Convolution": doc_convolution,
-        "Equalization": doc_equalization,
-        "Mirroring": doc_mirroring,
-        "Rotation": doc_rotation,
-    }
-    dispatch[kategori]()
-main()
+  st.divider()
+
+  dispatch = {
+      "Grayscale": doc_grayscale,
+      "Negative": doc_negative,
+      "Brightness": doc_brightness,
+      "Thresholding": doc_thresholding,
+      "Equalization": doc_equalization,
+      "Edge Detection": doc_edge_detection,
+      "Contrast": doc_contrast,
+      "Noise": doc_noise,
+      "Smoothing": doc_smoothing,
+      "Sharpening": doc_sharpening,
+      "Emboss": doc_emboss,
+      "Thresholding Double": doc_thresholding_double,
+      "Convolution": doc_convolution,
+      "Mirroring": doc_mirroring,
+      "Rotation": doc_rotation,
+  }
+  dispatch[kategori]()
+
+if __name__ == "__main__":
+  main()

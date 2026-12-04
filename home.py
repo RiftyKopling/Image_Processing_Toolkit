@@ -334,6 +334,11 @@ def render_feature_overview() -> None:
     with column:
       render_feature_card(feature)
 
+  st.caption(
+      "Sumber Citra: USC-SIPI Image Database, TestImages, Koleksi Citra "
+      "Uji (Rinaldi Munir – STEI ITB), dan Waterloo Image Repository."
+  )
+
 def render_footer() -> None:
   """Tampilkan footer multi-kolom menggunakan st.columns bawaan Streamlit."""
   current_year = datetime.now().year

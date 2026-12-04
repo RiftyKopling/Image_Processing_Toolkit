@@ -72,7 +72,9 @@ def dialog_pustaka_gambar() -> None:
     return
 
   st.caption("Pilih salah satu gambar sampel di bawah ini untuk diproses:")
-  num_cols = 4
+
+
+  num_cols = 5
   cols = st.columns(num_cols, gap="small")
 
   for idx, img_path in enumerate(daftar_gambar):
@@ -91,6 +93,11 @@ def dialog_pustaka_gambar() -> None:
           st.session_state["galeri_pustaka_path"] = str(img_path)
           st.session_state["galeri_last_upload_id"] = None
           st.rerun()
+  st.divider()
+  st.caption(
+      "Sumber citra uji: USC-SIPI Image Database, TestImages, Koleksi Citra Uji "
+      "(Rinaldi Munir – STEI ITB), dan Waterloo Image Repository."
+  )
 
 st.markdown('<span class="ipt-back-btn-marker"></span>', unsafe_allow_html=True)
 if st.button("Kembali ke Menu"):

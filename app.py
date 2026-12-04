@@ -30,7 +30,7 @@ pages = {
     "Pengolahan Citra": [
         st.Page("galery.py", title="Galeri Gambar"),
         st.Page("realtime.py", title="Kamera Real-Time"),
-        st.Page("documentation.py", title="Dokumentasi Fitur"),
+        st.Page("documentation.py", title="Dokumentasi"),
     ],
 }
 
