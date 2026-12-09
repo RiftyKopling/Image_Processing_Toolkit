@@ -2,6 +2,13 @@
 
 Aplikasi pengolahan citra digital berbasis Python, Streamlit, dan OpenCV. Aplikasi menyediakan 15 fitur pengolahan citra dengan antarmuka interaktif melalui halaman beranda, galeri gambar (termasuk pustaka citra uji dan unggah berkas), kamera real-time, serta dokumentasi fitur. Lengkap dengan visualisasi citra asli, citra hasil, histogram, opsi nama file kustom saat mengunduh hasil PNG.
 
+## Kelompok 11
+Anggota Kelompok:
+1. Muhammad Rifty Alfattah (123240093)
+2. Muhammad Atallah Alfa Dzaky (123240105)
+3. Fiernaz Ingga Pratama (123240128)
+4. Abyaz Affanzaky Shanahan (123240130)
+
 ## 1. Persyaratan Sistem
 
 Pastikan perangkat sudah memiliki:
